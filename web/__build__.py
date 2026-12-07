@@ -63,8 +63,9 @@ def build() -> bool:
 
   # Next, we remove everything under `dist` _except_ the actual dist folder (so docker stays linked)
   # and then copy of the contents of `_dist` to `dist`
-  for filename in os.listdir(_path('dist')):
-    rm(os.path.join(_path('dist'), filename))
+  if os.path.isdir(_path('dist')):
+    for filename in os.listdir(_path('dist')):
+      rm(os.path.join(_path('dist'), filename))
   shutil.copytree(_path('_dist'), _path('dist'), dirs_exist_ok=True)
 
   # And finally cleanup.
