@@ -30,7 +30,7 @@ def main():
   do_template_fill(os.path.join('web', 'package.json'), 'project_name', args.name)
   print(" > Done.")
   print("Writing web/__deploy__.py")
-  do_template_fill(os.path.join('web', '__deploy.__py'), 'project_name', args.name)
+  do_template_fill(os.path.join('web', '__deploy__.py'), 'project_name', args.name)
   print(" > Done.")
   print("Renaming .gitignore")
   os.rename('_gitignore', '.gitignore')
@@ -45,6 +45,7 @@ def main():
     print(" > Done.")
 
   print("All Done. You're next steps are:")
+  print(f"  - Rename this containing directory to '{args.name}'")
   print("  - Open x.docker-compose.env and set MONGODB_USER and MONGODB_PASS")
   print("  - Edit name, version, description etc. in `web/package.json`.")
   print("  - Edit/update any dependency versions in `web/package.json`.")
