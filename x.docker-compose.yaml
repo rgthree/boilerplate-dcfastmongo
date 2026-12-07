@@ -13,7 +13,7 @@ services:
     depends_on:
       - %%project_name%%-db
     x-volumes:
-      - ${VOLUMES}/web/www:/usr/src/app/www
+      - ${VOLUMES}/web/dist:/usr/src/app/dist
     x-environment:
       - LISTEN_PORT=8080
       - CACHE_BUST=20261206a
