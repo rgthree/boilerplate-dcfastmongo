@@ -1,0 +1,17 @@
+{{> _header}}
+<body>
+  <main>
+    <h1>Hello World</h1>
+    {{#if items.length}}
+      <ul class="items">
+        {{#each items}}
+          <li>{{title}}</li>
+        {{/each}}
+      </ul>
+    {{else}}
+      <p>No items yet.</p>
+    {{/if}}
+  </main>
+  <script src="/js/index.js?v={{cacheBust}}"></script>
+</body>
+</html>

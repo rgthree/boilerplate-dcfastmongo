@@ -1,0 +1,45 @@
+{
+  "compilerOptions": {
+    "target": "es2019",
+    "module": "ESNext",
+    // "paths": {"*": ["./*"]},
+    "paths": {
+      "@rgthree/*": ["../../__shared/ts_shared/rgthree/*"],
+    },
+    // "baseUrl": "./",
+    // "rootDir": "./src",
+    "rootDir": "../../",
+    "outDir": "./build_temp",
+    "removeComments": false,
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictBindCallApply": true,
+    "strictPropertyInitialization": true,
+    "noImplicitThis": true,
+    "useUnknownInCatchVariables": true,
+    "alwaysStrict": true,
+    // "noUnusedLocals": true,
+    // "noUnusedParameters": true,
+    "exactOptionalPropertyTypes": false,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "allowUnusedLabels": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "types": ["node"],
+  },
+  "include": [
+    "./src/*.ts",
+    "./src/**/*.ts",
+  ],
+  "exclude": [
+    "**/*.spec.ts",
+    "**/*.d.ts",
+    "node_modules/**/*.ts"
+  ]
+}

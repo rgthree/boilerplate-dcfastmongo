@@ -1,0 +1,28 @@
+
+:root {
+  --root-font-size: 100%;
+}
+
+html, body {
+  min-height: 100%;
+  margin: 0;
+  width: 100%;
+}
+
+html {
+  font-size: var(--root-font-size);
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: scroll;
+}
+
+
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+
+a, button:not([disabled]) {
+  cursor: pointer;
+}

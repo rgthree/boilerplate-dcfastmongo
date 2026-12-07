@@ -1,0 +1,41 @@
+{
+  "name": "%%project_name%%",
+  "version": "0.0.1",
+  "description": "Save bookmarks, notes and media into collections.",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "dependencies": {
+    "fastify": "^5.12.4",
+    "@fastify/view": "^12.0.0",
+    "@fastify/static": "^10.1.3",
+    "@fastify/mongodb": "^10.0.1",
+    "@mdit/plugin-spoiler": "^2.1.1",
+    "markdown-it": "^15.0.2",
+    "mongodb": "^7.6.0",
+    "handlebars": "^4.7.9",
+    "nodemon": "^3.1.14"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^26.5.1",
+    "typescript": "^7.0.2",
+    "uglify-js": "^3.17.4",
+    "prettier": "^3.9.6",
+    "esbuild": "^0.28.2"
+  },
+  "scripts": {
+    "src-build": "python3 ./__build__.py",
+    "typecheck": "tsc --noEmit",
+    "docker-build": "dc ../../%%project_name%% build %%project_name%%-web",
+    "docker-clean-build": "dc ../../%%project_name%% build %%project_name%%-web --no-cache && dc ../../%%project_name%% reup %%project_name%%-web --build --force-recreate -d",
+    "docker-start": "docker stop %%project_name%%-web && dc ../../%%project_name%% reup -d",
+    "docker-restart": "dc ../../%%project_name%% restart %%project_name%%-web",
+    "docker-stop": "docker stop %%project_name%%-web ",
+    "docker-logs": "docker logs %%project_name%%-web -f",
+    "docker-deploy": "python3 ./__deploy__.py"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

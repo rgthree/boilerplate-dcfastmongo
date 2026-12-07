@@ -1,0 +1,9 @@
+__pycache__
+*.ini
+.env
+*.env
+.vscode/
+.idea/
+node_modules/
+*/node_modules/
+*/pnpm-*

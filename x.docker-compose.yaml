@@ -1,0 +1,52 @@
+
+services:
+
+  %%project_name%%-web:
+    x-base: true
+    build:
+      context: ./web
+      # Args are sent to the DockerFile, this builds in DEV mode.
+      args:
+        ENVIRONMENT: dev
+    ports:
+      - "4005:8080"
+    depends_on:
+      - %%project_name%%-db
+    x-volumes:
+      - ${VOLUMES}/web/www:/usr/src/app/www
+    x-environment:
+      - LISTEN_PORT=8080
+      - CACHE_BUST=20261206a
+      - NODE_ENV=production
+      - PRODUCTION=true
+      - MONGO_SERVER=%%project_name%%-db
+      - MONGO_DB=%%project_name%%
+      - MONGO_USERNAME=${MONGO_USERNAME}
+      - MONGO_PASSWORD=${MONGO_PASSWORD}
+
+  %%project_name%%-db:
+    x-base: true
+    image: mongo:8 # Pinned to a major version; mongo data files aren't safe across unplanned major upgrades.
+    # ports:
+    #   - "27017:27017"
+    x-environment:
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_USERNAME}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_PASSWORD}
+    x-volumes:
+      - ${VOLUMES}/db/data:/data/db
+
+  %%project_name%%-dbgate:
+    x-base: true
+    image: dbgate/dbgate:alpine
+    ports:
+      - 4055:3000
+    x-volumes:
+      - ${VOLUMES}db/dbgate-data:/root/dbgate-data
+    x-environment:
+      - CONNECTIONS=%%project_name%%
+      - LABEL_%%project_name%%=%%project_name%%
+      - ENGINE_%%project_name%%=mongo@dbgate-plugin-mongo
+      - SERVER_%%project_name%%=%%project_name%%-db
+      - PORT_%%project_name%%=27017
+      - USER_%%project_name%%=${MONGO_USERNAME}
+      - PASSWORD_%%project_name%%=${MONGO_PASSWORD}

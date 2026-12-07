@@ -1,0 +1,10 @@
+# Ignore everything
+**
+
+# Allow the configuration and package files
+!package.json
+!pnpm-lock.yaml
+!Dockerfile
+
+# Allow the source directory and everything inside it
+!dist/**
